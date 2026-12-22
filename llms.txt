@@ -1,0 +1,29 @@
+# AION Crawler
+
+> AION Crawler is an open source command-line web crawler in Python. It reads public web pages, searches the web, crawls a site, and reads RSS feeds and sitemaps. It has failover for search and crawl, and it always obeys robots.txt. License: Apache-2.0. Version: 0.1, early stage. Author: Sam AION.
+
+Key facts:
+
+- Commands: fetch, search, crawl, feed, sitemap, retry, doctor. Output: Markdown or JSON.
+- Install from source: `git clone https://github.com/toaaxi/aion-crawler.git`, then `python -m pip install -e ".[crawlee]"`. Not on PyPI yet. Python 3.10 or newer.
+- fetch, crawl, feed and sitemap need no account and no key. search needs Agent-Reach (no key) or a Firecrawl key.
+- Failover applies to search, and to crawl when Crawlee is missing or fails. fetch, feed and sitemap have one backend. Apify is for social networks only.
+- Engine: 3 retries with backoff, circuit breaker after 3 failures, health check after 10 minutes, then return to the main backend.
+- It does not solve CAPTCHAs, log in, rotate IP addresses, imitate a browser or run JavaScript.
+- Tested on Windows 11 with Python 3.12. macOS, Linux, and the real Firecrawl and Apify services are not tested yet.
+- JSON answers have a status (ok, partial, failed). A failure has a failure_class (transient, quota, machine, permanent, access, refusal) and a reason.
+
+## Documentation
+
+- [README](https://github.com/toaaxi/aion-crawler/blob/main/README.md): commands with real output, backends, FAQ, comparison with Crawlee, Scrapy and Firecrawl
+- [README in French](https://github.com/toaaxi/aion-crawler/blob/main/README.fr.md): the same project in simple French
+- [Architecture](https://github.com/toaaxi/aion-crawler/blob/main/docs/architecture.md): failure classes, failover, failure queue, design choices
+- [AGENTS.md](https://github.com/toaaxi/aion-crawler/blob/main/AGENTS.md): rules for AI agents that use or change the code
+- [config.toml](https://github.com/toaaxi/aion-crawler/blob/main/config.toml): order of the backends
+
+## Optional
+
+- [Credits](https://github.com/toaaxi/aion-crawler/blob/main/CREDITS.md): third-party tools and licenses
+- [Contributing](https://github.com/toaaxi/aion-crawler/blob/main/CONTRIBUTING.md): how to propose a change
+- [Author on TikTok](https://www.tiktok.com/@sam.aion): Sam AION
+- [Author on Instagram](https://www.instagram.com/sam.aionn/): Sam AION

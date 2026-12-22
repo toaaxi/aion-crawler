@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "AION Crawler"
+abstract: >-
+  A command-line web crawler in Python that reads public pages, searches the web,
+  crawls sites, and reads RSS feeds and sitemaps, with failover for search and
+  crawl and strict respect for robots.txt.
+type: software
+authors:
+  - name: "Sam AION"
+    website: "https://www.tiktok.com/@sam.aion"
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/toaaxi/aion-crawler"
+keywords:
+  - web crawler
+  - web scraping
+  - robots.txt
+  - failover
+  - circuit breaker
+  - AI agents

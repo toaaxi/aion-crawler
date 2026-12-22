@@ -1,0 +1,41 @@
+# AION Crawler settings: backend order, length of a refusal, size of a response.
+#
+# The engine tries the backends from left to right.
+# A backend that is not installed, or has no key in its environment variable, is skipped.
+# The next backend takes over only when the backend itself fails: temporary error,
+# quota, or local machine error. If the target site is slow or down (429, 5xx,
+# timeout), the engine waits and retries. It never switches backend for that.
+# A refusal stops every backend. A robots.txt Disallow refuses that URL only.
+# A refusal by the site (401, 402, 403, 451, CAPTCHA, challenge page) refuses the
+# whole host for the number of days set in [refusal].
+#
+# You can change the order or remove a backend. You cannot add a backend to an
+# operation that it does not support: the engine then rejects this file.
+#   fetch  : http_simple, apify
+#   search : agent_reach, firecrawl
+#   crawl  : crawlee, http_simple, apify
+# The feed and sitemap commands have one backend, http_simple. Nothing to set here.
+#
+# The ethics rules (robots.txt, pace, social networks through Apify only) are in
+# the code. This file cannot change them.
+
+[chains]
+# Read one page: the local HTTP client. The Apify API is for social networks only.
+# http_simple never hands over: every failure that it can see comes from the site.
+fetch = ["http_simple", "apify"]
+
+# Search: Agent-Reach (Exa engine, no account, no key), then the Firecrawl API.
+search = ["agent_reach", "firecrawl"]
+
+# Read a site: Crawlee in local mode, then http_simple when Crawlee is missing or fails.
+# The Apify API is for social networks only.
+crawl = ["crawlee", "http_simple", "apify"]
+
+[refusal]
+# Days during which a host that refused access stays refused. From 1 to 365.
+# Host, date and reason are in storage/refused_domains.json.
+domain_days = 7
+
+[limits]
+# Largest response, in megabytes, before and after decompression. From 1 to 100.
+response_mb = 10

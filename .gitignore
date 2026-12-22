@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Local data: cache, state, logs and results
+storage/
+output/
+
+# Secrets never belong here. Keys are read from environment variables only.
+.env
+.env.*
