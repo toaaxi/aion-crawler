@@ -1,5 +1,7 @@
 # AION Crawler
 
+[![tests](https://github.com/toaaxi/aion-crawler/actions/workflows/tests.yml/badge.svg)](https://github.com/toaaxi/aion-crawler/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 **AION Crawler is an open source command-line web crawler in Python that reads public web pages, searches the web, crawls a site, and reads RSS feeds and sitemaps, with failover for search and crawl and strict respect for robots.txt.**
 
 It is made for developers, creators and AI agents who need clean text from public pages, and who prefer a clear refusal to a sneaky workaround. Output is Markdown or JSON.
@@ -317,7 +319,7 @@ Sources read in December 2026: the linked pages, and the code of Crawlee 1.11.8 
 ## What is tested and what is not
 
 - Tested: Windows 11 with Python 3.12, 115 offline tests, and real calls to example.com, books.toscrape.com, quotes.toscrape.com, learn.microsoft.com and rssboard.org.
-- Not tested yet: macOS, Linux and other Python versions. The GitHub Actions workflow is ready to run the tests there.
+- Tested by GitHub Actions on each change: the offline tests, on Linux, macOS and Windows, with Python 3.10 and 3.12. On Linux and macOS, no real web call has been made yet.
 - Not tested: the real Firecrawl and Apify services. Their backends are tested with simulated answers only.
 
 Known limits:

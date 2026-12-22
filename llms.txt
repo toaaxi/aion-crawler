@@ -10,7 +10,7 @@ Key facts:
 - Failover applies to search, and to crawl when Crawlee is missing or fails. fetch, feed and sitemap have one backend. Apify is for social networks only.
 - Engine: 3 retries with backoff, circuit breaker after 3 failures, health check after 10 minutes, then return to the main backend.
 - It does not solve CAPTCHAs, log in, rotate IP addresses, imitate a browser or run JavaScript.
-- Tested on Windows 11 with Python 3.12. macOS, Linux, and the real Firecrawl and Apify services are not tested yet.
+- Tested with real pages on Windows 11 with Python 3.12. Offline tests pass on Linux, macOS and Windows with Python 3.10 and 3.12. The real Firecrawl and Apify services are not tested yet.
 - JSON answers have a status (ok, partial, failed). A failure has a failure_class (transient, quota, machine, permanent, access, refusal) and a reason.
 
 ## Documentation

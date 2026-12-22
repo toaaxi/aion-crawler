@@ -95,7 +95,7 @@ Non. Il lit le HTML envoyé par le serveur.
 ## Ce qui est testé et ce qui ne l'est pas
 
 - Testé : Windows 11 avec Python 3.12, 115 tests hors réseau, et quelques vraies pages publiques.
-- Pas encore testé : macOS, Linux et les autres versions de Python.
+- Testé par GitHub Actions à chaque changement : les tests hors réseau, sous Linux, macOS et Windows, avec Python 3.10 et 3.12. Aucun vrai appel web n'a encore été fait sous Linux ni macOS.
 - Jamais testé : les vrais services Firecrawl et Apify. Leurs voies sont testées avec des réponses simulées.
 
 ## Limites connues
