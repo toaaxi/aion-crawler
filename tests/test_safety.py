@@ -9,7 +9,7 @@ from aion_crawler.backends import HttpSimple, search_results
 from aion_crawler.crawlee_backend import Crawlee
 from aion_crawler.engine import load_config
 from aion_crawler.model import Failure, Kind
-from aion_crawler.web import Web, decode_body, httpx, page_from_html, public_url
+from aion_crawler.web import Web, decode_body, httpx, page_from_html, public_link, public_url
 from helpers import CONFIG, ROOT, SITE, Backend, local_engine, page, service
 
 PRIVATE = ["http://0x7f.0.0.1/", "http://0xa9.254.169.254/", "http://0X7F.1/", "http://127.0.0.0x1/", "http://127.1/",
@@ -180,3 +180,26 @@ def test_crawl_passe_de_crawlee_a_http_simple(setup, monkeypatch, trouble):
     assert result["status"] == "ok" and result["pages"][0]["backend"] == "http_simple"
     if trouble == "en panne":
         assert engine.states["crawlee"]["failures"] == 1
+
+
+@pytest.mark.parametrize("target", ["http://256.1.1.1/", "http://[zz]/", None])
+def test_redirection_illisible_refusee_sans_nouvel_essai(setup, target):
+    """Sous Python 3.10, httpx lit l'adresse de redirection avant nous et lève sa propre erreur (cas None)."""
+    hosts = []
+
+    def handler(request):
+        if target is None and request.url.path != "/robots.txt":
+            hosts.append(request.url.host)
+            raise httpx.RemoteProtocolError("Invalid URL in location header: bad.", request=request)
+        return redirect_to(target, hosts)(request)
+
+    result = local_engine(setup, handler).run("fetch", ROOT)
+    assert result["failure_class"] == "refusal"
+    assert set(hosts) == {"example.test"}
+
+
+def test_lien_illisible_ne_plante_rien():
+    with pytest.raises(Failure) as error:
+        public_link(ROOT, "http://[zz]/")
+    assert error.value.kind == Kind.REFUSAL
+    assert public_link(ROOT, "/ok") == public_url(ROOT.rstrip("/") + "/ok")

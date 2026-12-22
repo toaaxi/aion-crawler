@@ -316,7 +316,7 @@ Sources read in December 2026: the linked pages, and the code of Crawlee 1.11.8 
 
 ## What is tested and what is not
 
-- Tested: Windows 11 with Python 3.12, 111 offline tests, and real calls to example.com, books.toscrape.com, quotes.toscrape.com, learn.microsoft.com and rssboard.org.
+- Tested: Windows 11 with Python 3.12, 115 offline tests, and real calls to example.com, books.toscrape.com, quotes.toscrape.com, learn.microsoft.com and rssboard.org.
 - Not tested yet: macOS, Linux and other Python versions. The GitHub Actions workflow is ready to run the tests there.
 - Not tested: the real Firecrawl and Apify services. Their backends are tested with simulated answers only.
 

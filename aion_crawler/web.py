@@ -100,6 +100,15 @@ def public_url(value: str) -> str:
         raise Failure(Kind.REFUSAL, "a public URL without credentials is required") from None
 
 
+def public_link(base: str, link: str) -> str:
+    """Un lien lu dans une page, une redirection, un flux ou un robots.txt. Illisible (http://[zz]/) : refus, pas de plantage."""
+    try:
+        target = urljoin(base, link)
+    except ValueError:
+        raise Failure(Kind.REFUSAL, "a public URL without credentials is required") from None
+    return public_url(target)
+
+
 def host_of(url: str) -> str:
     return (urlsplit(url).hostname or "").rstrip(".").lower()
 
@@ -280,7 +289,10 @@ class Web:
                 return self.receive(self.client, method, url, **kwargs)
             with httpx.Client(timeout=timeout, trust_env=False, follow_redirects=False) as client:
                 return self.receive(client, method, url, **kwargs)
-        except httpx.RequestError:
+        except httpx.RequestError as error:
+            if "location header" in str(error).lower():
+                # Selon la version de Python, httpx lit l'adresse de redirection avant nous.
+                raise Failure(Kind.REFUSAL, "redirect to an invalid address") from None
             # Un délai dépassé du site parle du site : nouveaux essais, sans bascule ni disjoncteur.
             raise Failure(Kind.TRANSIENT, "network request interrupted", replay=replay,
                           switch=backend is None) from None
@@ -335,7 +347,7 @@ class Web:
         found = []
         for link in self.rules[origin][1].sitemaps:
             try:
-                found.append(public_url(urljoin(origin, link)))
+                found.append(public_link(origin, link))
             except (Failure, ValueError):
                 continue
         return found or [origin + "/sitemap.xml"]
@@ -376,7 +388,7 @@ def redirect(response, url: str) -> str:
     location = response.headers.get("Location")
     if not location:
         raise Failure(Kind.PERMANENT, "redirect without a destination")
-    return public_url(urljoin(url, location))
+    return public_link(url, location)
 
 
 def page_from_html(url: str, html: bytes | str | BeautifulSoup) -> Page:
@@ -402,7 +414,7 @@ def clean_links(url: str, links: list[str]) -> list[str]:
     clean = {}
     for link in links:
         try:
-            target = public_url(urljoin(url, link))
+            target = public_link(url, link)
             if not LOGIN_PATH.search(unquote(urlsplit(target).path)):
                 clean[target] = None
         except (Failure, ValueError):

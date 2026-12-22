@@ -2,13 +2,12 @@
 
 import re
 from email.utils import parsedate_to_datetime
-from urllib.parse import urljoin
 from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
 from .model import Failure, Kind
-from .web import MAX_BYTES, clean, decode_body, public_url, too_large
+from .web import MAX_BYTES, clean, decode_body, public_link, public_url, too_large
 
 FEED_TYPES = {"application/rss+xml", "application/atom+xml"}
 
@@ -94,7 +93,7 @@ def parse_feed(content: bytes, base: str, limit: int, max_bytes: int = MAX_BYTES
         if not link:
             continue
         try:
-            url = public_url(urljoin(base, link))
+            url = public_link(base, link)
         except (Failure, ValueError):
             continue
         items.append({"url": url, "title": plain(child_text(node, "title")),
@@ -107,7 +106,7 @@ def announced_feed(soup: BeautifulSoup, base: str) -> str:
     """L'adresse du premier flux qu'une page HTML annonce dans son en-tête."""
     for tag in soup.select("link[href][type]"):
         if "alternate" in (tag.get("rel") or []) and tag["type"].lower().strip() in FEED_TYPES:
-            return public_url(urljoin(base, tag["href"]))
+            return public_link(base, tag["href"])
     raise Failure(Kind.PERMANENT, "this page announces no RSS or Atom feed")
 
 
