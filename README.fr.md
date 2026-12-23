@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="Logo AION" width="96" align="right">
+
 # AION Crawler
 
 **AION Crawler est un outil libre en ligne de commande, écrit en Python. Il lit des pages web publiques, cherche sur le web, parcourt un site, lit les flux RSS et les plans de site. La recherche et le parcours d'un site ont une voie de secours. Il respecte toujours robots.txt.**
@@ -114,4 +116,4 @@ Créé par **Sam AION**.
 
 ## Licence
 
-[Apache-2.0](LICENSE). Garde le fichier [`NOTICE`](NOTICE) si tu redistribues l'outil.
+[Apache-2.0](LICENSE). Garde le fichier [`NOTICE`](NOTICE) si tu redistribues l'outil. Le nom AION et le logo de [`docs/logo.svg`](docs/logo.svg) ne sont pas couverts par cette licence.

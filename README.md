@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="AION logo" width="96" align="right">
+
 # AION Crawler
 
 [![tests](https://github.com/toaaxi/aion-crawler/actions/workflows/tests.yml/badge.svg)](https://github.com/toaaxi/aion-crawler/actions/workflows/tests.yml) [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -347,4 +349,4 @@ Created by **Sam AION**.
 
 ## License
 
-[Apache-2.0](LICENSE). Keep the [`NOTICE`](NOTICE) file when you redistribute. Third-party tools are listed in [`CREDITS.md`](CREDITS.md). To cite the project, use [`CITATION.cff`](CITATION.cff).
+[Apache-2.0](LICENSE). Keep the [`NOTICE`](NOTICE) file when you redistribute. Third-party tools are listed in [`CREDITS.md`](CREDITS.md). To cite the project, use [`CITATION.cff`](CITATION.cff). The AION name and the logo in [`docs/logo.svg`](docs/logo.svg) are not covered by this license.
